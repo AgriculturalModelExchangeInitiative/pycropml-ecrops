@@ -1,0 +1,36 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out eCrops target
+        uses: actions/checkout@v4
+
+      - name: Check out PyCrop2ML
+        uses: actions/checkout@v4
+        with:
+          repository: AgriculturalModelExchangeInitiative/PyCrop2ML
+          path: PyCrop2ML
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install packages
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ./PyCrop2ML
+          python -m pip install -e ".[test]"
+
+      - name: Run unit and Monica integration tests
+        env:
+          PYCROPML_REPOSITORY: ${{ github.workspace }}/PyCrop2ML
+          PYTHONPATH: ${{ github.workspace }}/PyCrop2ML/src:${{ github.workspace }}/src
+        run: python -m pytest -v

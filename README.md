@@ -45,19 +45,19 @@ Run the unit tests against a PyCropML source checkout:
 
 ```bash
 conda activate crop2ml
-cd /mnt/d/Docs/pycropml-ecrops
-python -m pip install -e . --no-deps
-PYTHONPATH="/mnt/d/Docs/PyCropML_Old/src:$PWD/src" \
-  python -m pytest tests -v
+export PYCROPML_REPOSITORY=/path/to/PyCrop2ML
+cd /path/to/pycropml-ecrops
+python -m pip install -e "$PYCROPML_REPOSITORY"
+python -m pip install -e ".[test]"
+python -m pytest tests -v
 ```
 
 The Monica integration test is skipped unless `PYCROPML_REPOSITORY` points to
 a PyCropML source checkout containing `example/Monica_SoilTemp`:
 
 ```bash
-PYCROPML_REPOSITORY=/mnt/d/Docs/PyCropML_Old \
-PYTHONPATH="/mnt/d/Docs/PyCropML_Old/src:$PWD/src" \
-  python -m pytest tests/test_integration.py -v
+export PYCROPML_REPOSITORY=/path/to/PyCrop2ML
+python -m pytest tests/test_integration.py -v
 ```
 
 The integration test copies Monica into pytest's temporary directory. It does
@@ -75,12 +75,12 @@ Use a temporary copy to inspect the complete generated package without making
 the PyCropML working tree dirty:
 
 ```bash
+export PYCROPML_REPOSITORY=/path/to/PyCrop2ML
 ECROPS_TEST_DIR=$(mktemp -d)
-cp -a /mnt/d/Docs/PyCropML_Old/example/Monica_SoilTemp \
+cp -a "$PYCROPML_REPOSITORY/example/Monica_SoilTemp" \
   "$ECROPS_TEST_DIR/Monica_SoilTemp"
 
-PYTHONPATH="/mnt/d/Docs/PyCropML_Old/src:/mnt/d/Docs/pycropml-ecrops/src" \
-  cyml -p "$ECROPS_TEST_DIR/Monica_SoilTemp" ecrops
+cyml -p "$ECROPS_TEST_DIR/Monica_SoilTemp" ecrops
 
 find "$ECROPS_TEST_DIR/Monica_SoilTemp/src/ecrops" -type f -print
 ```

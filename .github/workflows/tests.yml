@@ -32,5 +32,4 @@ jobs:
       - name: Run unit and Monica integration tests
         env:
           PYCROPML_REPOSITORY: ${{ github.workspace }}/PyCrop2ML
-          PYTHONPATH: ${{ github.workspace }}/PyCrop2ML/src:${{ github.workspace }}/src
         run: python -m pytest -v

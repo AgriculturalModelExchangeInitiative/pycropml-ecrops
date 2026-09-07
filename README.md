@@ -63,7 +63,8 @@ conda activate crop2ml
 export PYCROPML_REPOSITORY=/path/to/PyCrop2ML
 cd /path/to/pycropml-ecrops
 python -m pip install -e "$PYCROPML_REPOSITORY"
-python -m pip install -e ".[test]" --no-deps
+python -m pip install pytest
+python -m pip install -e . --no-deps
 python -m pytest tests -v
 ```
 
